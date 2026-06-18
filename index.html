@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica da Família — Cuidando de quem você mais ama | Ouro Preto do Oeste/RO</title>
+<meta name="description" content="Clínica da Família em Ouro Preto do Oeste/RO. Atendimento humanizado para toda a família: clínico geral, pediatria, ginecologia, cardiologia e exames. Agende sua consulta.">
+<meta property="og:title" content="Clínica da Família — Cuidando de quem você mais ama">
+<meta property="og:description" content="Atendimento médico humanizado para toda a família em Ouro Preto do Oeste/RO.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== CAMADA DE MARCA (MARCA.md) — trocar só estas variáveis por cliente ===== */
+:root{
+  --cor-primaria:#159e92;       /* verde-água da logo */
+  --cor-primaria-escura:#0f7d73;
+  --cor-secundaria:#0c5a53;
+  --cor-destaque:#e1251b;       /* vermelho do coração e do slogan */
+  --cor-destaque-escura:#c01c12;
+  --cor-whatsapp:#25d366;       /* verde WhatsApp */
+  --cor-fundo:#f4faf9;
+  --cor-branco:#ffffff;
+  --cor-texto:#23433f;
+  --cor-texto-suave:#5d7a76;
+  --fonte-titulos:'Poppins',sans-serif;
+  --fonte-texto:'Nunito',sans-serif;
+  --raio:18px;
+  --sombra:0 18px 50px -20px rgba(15,125,115,.35);
+  --sombra-suave:0 8px 30px -16px rgba(15,125,115,.30);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fonte-texto);color:var(--cor-texto);background:var(--cor-fundo);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fonte-titulos);line-height:1.15;color:var(--cor-secundaria)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{width:min(1140px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--fonte-titulos);font-weight:600;font-size:1rem;padding:.95rem 1.7rem;border-radius:999px;border:none;cursor:pointer;transition:.25s transform,.25s box-shadow,.25s background;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--cor-primaria);color:#fff;box-shadow:0 10px 24px -10px var(--cor-primaria)}
+.btn-primary:hover{background:var(--cor-primaria-escura)}
+.btn-zap{background:var(--cor-whatsapp);color:#fff;box-shadow:0 10px 24px -10px var(--cor-whatsapp)}
+.btn-zap:hover{background:#1eb958}
+.btn-ghost{background:#fff;color:var(--cor-primaria);box-shadow:var(--sombra-suave)}
+.eyebrow{font-family:var(--fonte-titulos);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--cor-destaque)}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #e3efed}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.7rem}
+.brand .logo-mark{width:52px;height:52px;flex:0 0 auto}
+.brand-txt{font-family:var(--fonte-titulos);line-height:1}
+.brand-txt .l1{font-size:.82rem;font-weight:500;color:var(--cor-texto-suave);letter-spacing:.02em}
+.brand-txt .l2{font-size:1.4rem;font-weight:800;color:var(--cor-primaria);letter-spacing:.02em}
+.nav-links{display:flex;align-items:center;gap:2rem;font-family:var(--fonte-titulos);font-weight:500}
+.nav-links a{color:var(--cor-texto);font-size:.97rem;transition:.2s color}
+.nav-links a:hover{color:var(--cor-primaria)}
+.nav-cta{display:flex;align-items:center;gap:.8rem}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;color:var(--cor-secundaria)}
+@media(max-width:900px){.nav-links{display:none}.menu-btn{display:block}.nav-cta .btn-ghost{display:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:4.5rem 0 5rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(1200px 500px at 85% -10%,rgba(21,158,146,.16),transparent 60%),
+  radial-gradient(700px 400px at 0% 110%,rgba(238,108,77,.12),transparent 55%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.5rem);font-weight:800}
+.hero h1 .hl{color:var(--cor-primaria)}
+.hero p.sub{font-size:1.18rem;color:var(--cor-texto-suave);margin:1.3rem 0 2rem;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.hero-trust{display:flex;gap:1.8rem;margin-top:2.4rem;flex-wrap:wrap}
+.hero-trust .t{display:flex;flex-direction:column}
+.hero-trust .t b{font-family:var(--fonte-titulos);font-size:1.5rem;color:var(--cor-primaria)}
+.hero-trust .t span{font-size:.85rem;color:var(--cor-texto-suave)}
+.hero-card{position:relative}
+.hero-visual{background:linear-gradient(160deg,var(--cor-primaria),var(--cor-secundaria));border-radius:32px;padding:2.4rem;color:#fff;box-shadow:var(--sombra);position:relative;overflow:hidden}
+.hero-visual::after{content:"";position:absolute;width:240px;height:240px;background:rgba(255,255,255,.08);border-radius:50%;right:-70px;bottom:-70px}
+.hero-visual .big-heart{width:130px;margin:0 auto 1rem;display:block}
+.hero-visual h3{color:#fff;font-size:1.45rem;text-align:center;font-weight:700}
+.hero-visual p{text-align:center;color:rgba(255,255,255,.85);margin-top:.4rem}
+.hero-visual .pills{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1.5rem}
+.hero-visual .pills span{background:rgba(255,255,255,.16);padding:.4rem .9rem;border-radius:999px;font-size:.82rem;font-weight:600}
+.floaty{position:absolute;background:#fff;border-radius:16px;padding:.8rem 1rem;box-shadow:var(--sombra-suave);display:flex;align-items:center;gap:.6rem;font-family:var(--fonte-titulos);font-weight:600;font-size:.9rem;color:var(--cor-secundaria)}
+.floaty.one{top:8%;left:-22px}
+.floaty.two{bottom:8%;right:-18px}
+.floaty .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.floaty{display:none}}
+
+/* ===== ESPECIALIDADES ===== */
+.section{padding:4.5rem 0}
+.section-head{text-align:center;max-width:42rem;margin:0 auto 3rem}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;margin-top:.6rem}
+.section-head p{color:var(--cor-texto-suave);margin-top:.8rem;font-size:1.08rem}
+.grid-spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.3rem}
+.spec{background:#fff;border-radius:var(--raio);padding:1.8rem;box-shadow:var(--sombra-suave);transition:.25s transform,.25s box-shadow;border:1px solid #ecf5f3}
+.spec:hover{transform:translateY(-6px);box-shadow:var(--sombra)}
+.spec .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(21,158,146,.12);color:var(--cor-primaria);margin-bottom:1rem}
+.spec h3{font-size:1.18rem;font-weight:600}
+.spec p{color:var(--cor-texto-suave);font-size:.96rem;margin-top:.4rem}
+
+/* ===== SOBRE ===== */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.about-visual{background:linear-gradient(160deg,#eafaf8,#d3f0ec);border-radius:28px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.about-visual .vc{background:#fff;border-radius:16px;padding:1.3rem;text-align:center;box-shadow:var(--sombra-suave)}
+.about-visual .vc .n{font-family:var(--fonte-titulos);font-size:1.8rem;font-weight:800;color:var(--cor-primaria)}
+.about-visual .vc .l{font-size:.85rem;color:var(--cor-texto-suave)}
+.about ul{list-style:none;margin-top:1.5rem;display:grid;gap:.9rem}
+.about li{display:flex;gap:.8rem;align-items:flex-start}
+.about li .ck{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--cor-primaria);color:#fff;display:grid;place-items:center;font-size:.8rem;margin-top:.15rem}
+@media(max-width:850px){.about-grid{grid-template-columns:1fr}}
+
+/* ===== DEPOIMENTOS ===== */
+.grid-dep{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem}
+.dep{background:#fff;border-radius:var(--raio);padding:1.8rem;box-shadow:var(--sombra-suave);border:1px solid #ecf5f3}
+.dep .stars{color:#f5b740;margin-bottom:.7rem;font-size:1.05rem}
+.dep p{font-style:italic;color:var(--cor-texto)}
+.dep .who{display:flex;align-items:center;gap:.7rem;margin-top:1.2rem}
+.dep .av{width:42px;height:42px;border-radius:50%;background:var(--cor-primaria);color:#fff;display:grid;place-items:center;font-family:var(--fonte-titulos);font-weight:700}
+.dep .who b{font-family:var(--fonte-titulos);display:block;font-size:.95rem}
+.dep .who span{font-size:.82rem;color:var(--cor-texto-suave)}
+
+/* ===== CTA / FORM ===== */
+.lead{background:linear-gradient(160deg,var(--cor-primaria),var(--cor-secundaria));color:#fff}
+.lead .section-head h2{color:#fff}
+.lead .section-head p{color:rgba(255,255,255,.85)}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.lead-info h3{color:#fff;font-size:1.5rem}
+.lead-info .row{display:flex;gap:.9rem;align-items:center;margin-top:1.3rem}
+.lead-info .row .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:0 0 auto}
+.lead-info .row b{font-family:var(--fonte-titulos);display:block}
+.lead-info .row span{color:rgba(255,255,255,.82);font-size:.92rem}
+.form-card{background:#fff;border-radius:24px;padding:2.2rem;box-shadow:var(--sombra)}
+.form-card h3{color:var(--cor-secundaria);font-size:1.35rem}
+.form-card .small{color:var(--cor-texto-suave);font-size:.92rem;margin:.3rem 0 1.4rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-family:var(--fonte-titulos);font-weight:600;font-size:.88rem;margin-bottom:.35rem;color:var(--cor-secundaria)}
+.field input,.field select{width:100%;padding:.85rem 1rem;border:1.6px solid #dcebe9;border:1.6px solid #d5e8e5;border-radius:12px;font-family:var(--fonte-texto);font-size:1rem;background:#fafdfd;transition:.2s border}
+.field input:focus,.field select:focus{outline:none;border-color:var(--cor-primaria)}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.85rem;color:var(--cor-texto-suave);margin:.4rem 0 1.2rem}
+.consent input{margin-top:.25rem}
+.form-card .btn{width:100%;justify-content:center}
+.form-note{text-align:center;font-size:.8rem;color:var(--cor-texto-suave);margin-top:.9rem}
+@media(max-width:850px){.lead-grid{grid-template-columns:1fr}}
+
+/* ===== FOOTER ===== */
+footer{background:#0c3b37;color:#cfe6e2;padding:3.5rem 0 1.5rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem}
+footer h4{color:#fff;font-size:1.05rem;margin-bottom:1rem}
+footer a{color:#cfe6e2;display:block;margin-bottom:.5rem;transition:.2s}
+footer a:hover{color:#fff}
+.foot-brand .l2{color:#fff;font-family:var(--fonte-titulos);font-weight:800;font-size:1.3rem}
+.foot-brand p{margin-top:.7rem;color:#9fc4bf;font-size:.92rem;max-width:22rem}
+.foot-social{display:flex;gap:.7rem;margin-top:1.1rem}
+.foot-social a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;margin:0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2.5rem;padding-top:1.3rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.85rem;color:#9fc4bf}
+.foot-bottom a{display:inline;color:#fff;font-weight:600}
+@media(max-width:800px){.foot-grid{grid-template-columns:1fr;gap:1.8rem}}
+
+/* ===== WHATSAPP FLOAT ===== */
+.zap-float{position:fixed;right:20px;bottom:20px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);background:var(--cor-secundaria);color:#fff;padding:1rem 1.6rem;border-radius:14px;font-family:var(--fonte-titulos);font-weight:600;box-shadow:var(--sombra);z-index:80;transition:.4s transform;display:flex;gap:.6rem;align-items:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.demo-badge{position:fixed;left:14px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:left;background:var(--cor-destaque);color:#fff;font-family:var(--fonte-titulos);font-weight:700;font-size:.7rem;letter-spacing:.1em;padding:.35rem 1rem;border-radius:0 0 10px 10px;z-index:40}
+</style>
+</head>
+<body>
+
+<div class="demo-badge">DEMONSTRAÇÃO</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 103C28 80 14 62 14 41 14 27 24 17 37 17c10 0 18 6 23 15 5-9 13-15 23-15 13 0 23 10 23 24 0 21-14 39-46 62z" fill="none" stroke="#e1251b" stroke-width="5" stroke-linejoin="round"/>
+        <g fill="#1a9a9a">
+          <rect x="38" y="58" width="9" height="3.6" rx="1.8"/><rect x="56" y="52" width="9" height="3.6" rx="1.8"/><rect x="74" y="58" width="9" height="3.6" rx="1.8"/>
+          <circle cx="51" cy="40" r="7"/><rect x="44" y="48" width="14" height="19" rx="6"/><rect x="45.5" y="64" width="4.6" height="15" rx="2.3"/><rect x="51.9" y="64" width="4.6" height="15" rx="2.3"/>
+          <circle cx="69" cy="40" r="7"/><rect x="63" y="48" width="12" height="11" rx="5"/><path d="M59 79 L69 55 L79 79 Z"/><rect x="65" y="77" width="4" height="6" rx="2"/><rect x="70" y="77" width="4" height="6" rx="2"/>
+          <rect x="24" y="58" width="3.6" height="11" rx="1.8" transform="rotate(38 25.8 63.5)"/><circle cx="34" cy="55" r="5.2"/><rect x="29.5" y="61" width="9" height="15" rx="4.5"/><rect x="30.7" y="74" width="3.4" height="9" rx="1.7"/><rect x="35" y="74" width="3.4" height="9" rx="1.7"/>
+          <rect x="92.5" y="58" width="3.6" height="11" rx="1.8" transform="rotate(-38 94.3 63.5)"/><circle cx="86" cy="55" r="5.2"/><rect x="81.5" y="61" width="9" height="15" rx="4.5"/><rect x="82.7" y="74" width="3.4" height="9" rx="1.7"/><rect x="87" y="74" width="3.4" height="9" rx="1.7"/>
+        </g>
+      </svg>
+      <span class="brand-txt"><span class="l1">Clínica da</span><br><span class="l2">Família</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#especialidades">Especialidades</a>
+      <a href="#sobre">A Clínica</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#agendar">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#agendar" class="btn btn-ghost">Agendar consulta</a>
+      <a href="#agendar" class="btn btn-zap" aria-label="WhatsApp">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.515 5.26l-.999 3.648 3.973-1.607z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+    <button class="menu-btn" aria-label="Menu"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Saúde para toda a família · Ouro Preto do Oeste/RO</span>
+      <h1>Cuidando de quem <span class="hl">você mais ama</span></h1>
+      <p class="sub">Atendimento médico humanizado, do bebê ao avô. Consultas, exames e acompanhamento com a atenção e o carinho que sua família merece.</p>
+      <div class="hero-actions">
+        <a href="#agendar" class="btn btn-primary">Agende sua consulta
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#agendar" class="btn btn-zap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.515 5.26l-.999 3.648 3.973-1.607z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="t"><b>+15</b><span>anos cuidando<br>de famílias</span></div>
+        <div class="t"><b>10+</b><span>especialidades<br>médicas</span></div>
+        <div class="t"><b>4,9★</b><span>avaliação dos<br>pacientes</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-visual">
+        <svg class="big-heart" viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 103C28 80 14 62 14 41 14 27 24 17 37 17c10 0 18 6 23 15 5-9 13-15 23-15 13 0 23 10 23 24 0 21-14 39-46 62z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+          <g fill="#fff">
+            <rect x="38" y="58" width="9" height="3.6" rx="1.8"/><rect x="56" y="52" width="9" height="3.6" rx="1.8"/><rect x="74" y="58" width="9" height="3.6" rx="1.8"/>
+            <circle cx="51" cy="40" r="7"/><rect x="44" y="48" width="14" height="19" rx="6"/><rect x="45.5" y="64" width="4.6" height="15" rx="2.3"/><rect x="51.9" y="64" width="4.6" height="15" rx="2.3"/>
+            <circle cx="69" cy="40" r="7"/><rect x="63" y="48" width="12" height="11" rx="5"/><path d="M59 79 L69 55 L79 79 Z"/><rect x="65" y="77" width="4" height="6" rx="2"/><rect x="70" y="77" width="4" height="6" rx="2"/>
+            <rect x="24" y="58" width="3.6" height="11" rx="1.8" transform="rotate(38 25.8 63.5)"/><circle cx="34" cy="55" r="5.2"/><rect x="29.5" y="61" width="9" height="15" rx="4.5"/><rect x="30.7" y="74" width="3.4" height="9" rx="1.7"/><rect x="35" y="74" width="3.4" height="9" rx="1.7"/>
+            <rect x="92.5" y="58" width="3.6" height="11" rx="1.8" transform="rotate(-38 94.3 63.5)"/><circle cx="86" cy="55" r="5.2"/><rect x="81.5" y="61" width="9" height="15" rx="4.5"/><rect x="82.7" y="74" width="3.4" height="9" rx="1.7"/><rect x="87" y="74" width="3.4" height="9" rx="1.7"/>
+          </g>
+        </svg>
+        <h3>Atendimento completo num só lugar</h3>
+        <p>Da prevenção ao tratamento, perto de você.</p>
+        <div class="pills">
+          <span>Clínico Geral</span><span>Pediatria</span><span>Ginecologia</span>
+          <span>Cardiologia</span><span>Exames</span><span>Vacinas</span>
+        </div>
+      </div>
+      <div class="floaty one"><span class="dot" style="background:var(--cor-primaria)">✓</span>Agendamento rápido</div>
+      <div class="floaty two"><span class="dot" style="background:var(--cor-destaque)">♥</span>Atendimento humanizado</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ESPECIALIDADES ===== -->
+<section class="section" id="especialidades">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Nossas especialidades</span>
+      <h2>Tudo que sua família precisa, no mesmo lugar</h2>
+      <p>Uma equipe multidisciplinar pronta para cuidar de cada fase da vida, com estrutura moderna e acolhedora.</p>
+    </div>
+    <div class="grid-spec">
+      <div class="spec"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><h3>Clínico Geral</h3><p>Avaliação completa, prevenção e cuidado contínuo da sua saúde.</p></div>
+      <div class="spec"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 016-6h4a6 6 0 016 6v1"/></svg></div><h3>Pediatria</h3><p>Acompanhamento do bebê ao adolescente com todo cuidado.</p></div>
+      <div class="spec"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.35-9.5-8.5C.5 9 2 5 5.5 5 8 5 12 8 12 8s4-3 6.5-3C22 5 23.5 9 21.5 12.5 19 16.65 12 21 12 21z"/></svg></div><h3>Ginecologia</h3><p>Saúde da mulher em todas as idades, com sensibilidade.</p></div>
+      <div class="spec"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Cardiologia</h3><p>Prevenção e cuidado do coração com exames especializados.</p></div>
+      <div class="spec"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0016.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 002 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/></svg></div><h3>Exames Laboratoriais</h3><p>Coleta e resultados ágeis para um diagnóstico preciso.</p></div>
+      <div class="spec"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 5 5 .5-4 3.5 1 5-4-2.5L8 16l1-5-4-3.5 5-.5z"/></svg></div><h3>Vacinas</h3><p>Calendário de imunização completo para toda a família.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOBRE ===== -->
+<section class="section about" id="sobre">
+  <div class="container about-grid">
+    <div class="about-visual">
+      <div class="vc"><div class="n">+15</div><div class="l">anos de história</div></div>
+      <div class="vc"><div class="n">98%</div><div class="l">pacientes satisfeitos</div></div>
+      <div class="vc"><div class="n">10+</div><div class="l">especialidades</div></div>
+      <div class="vc"><div class="n">★ 4,9</div><div class="l">no Google</div></div>
+    </div>
+    <div>
+      <span class="eyebrow">Sobre a clínica</span>
+      <h2 style="font-size:clamp(1.7rem,3.2vw,2.3rem);margin:.6rem 0 1rem">Mais que uma clínica, um cuidado de família</h2>
+      <p style="color:var(--cor-texto-suave)">Há mais de 15 anos cuidamos da saúde das famílias de Ouro Preto do Oeste e região, unindo profissionais qualificados a um atendimento humano, próximo e acolhedor.</p>
+      <ul>
+        <li><span class="ck">✓</span><div><b>Atendimento humanizado</b> — você é tratado pelo nome, com tempo e atenção de verdade.</div></li>
+        <li><span class="ck">✓</span><div><b>Estrutura moderna</b> — ambiente confortável e equipamentos atualizados.</div></li>
+        <li><span class="ck">✓</span><div><b>Tudo num só lugar</b> — consultas, exames e vacinas sem você correr a cidade.</div></li>
+        <li><span class="ck">✓</span><div><b>Agendamento fácil</b> — marque sua consulta pelo WhatsApp em minutos.</div></li>
+      </ul>
+      <a href="#agendar" class="btn btn-primary" style="margin-top:1.8rem">Quero agendar</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="section" id="depoimentos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Quem confia, recomenda</span>
+      <h2>Famílias que já cuidamos</h2>
+    </div>
+    <div class="grid-dep">
+      <div class="dep"><div class="stars">★★★★★</div><p>"Atendimento maravilhoso! Levei meus filhos e fui super bem recebida. A pediatra é uma fofa, super atenciosa."</p><div class="who"><div class="av">MA</div><div><b>Maria Alves</b><span>Paciente desde 2021</span></div></div></div>
+      <div class="dep"><div class="stars">★★★★★</div><p>"Marquei pelo WhatsApp e fui atendido no mesmo dia. Profissionais excelentes e clínica muito limpa e organizada."</p><div class="who"><div class="av">JS</div><div><b>João Souza</b><span>Paciente desde 2022</span></div></div></div>
+      <div class="dep"><div class="stars">★★★★★</div><p>"Faço meus exames e consultas aqui há anos. Confio de olhos fechados na equipe. Recomendo para toda a família."</p><div class="who"><div class="av">RC</div><div><b>Rosa Campos</b><span>Paciente desde 2019</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA / FORMULÁRIO ===== -->
+<section class="section lead" id="agendar">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:#ffd9cf">Agende agora</span>
+      <h2>Vamos cuidar da sua família?</h2>
+      <p>Deixe seus dados que entramos em contato, ou fale agora mesmo no WhatsApp.</p>
+    </div>
+    <div class="lead-grid">
+      <div class="lead-info">
+        <h3>Estamos perto de você</h3>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Endereço</b><span>Ouro Preto do Oeste — RO<br>(rua e número a confirmar)</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><b>Telefone / WhatsApp</b><span>(69) 9 9999-9999</span></div></div>
+        <div class="row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Horário</b><span>Seg a Sex · 7h às 18h | Sáb · 7h às 12h</span></div></div>
+      </div>
+      <form class="form-card" id="leadForm" onsubmit="return enviarLead(event)">
+        <h3>Agende sua consulta</h3>
+        <p class="small">Resposta em até 1 hora útil. É rápido!</p>
+        <div class="field"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" placeholder="Seu nome" required></div>
+        <div class="field"><label for="tel">WhatsApp</label><input id="tel" name="telefone" type="tel" placeholder="(69) 9 9999-9999" required></div>
+        <div class="field"><label for="esp">Especialidade desejada</label>
+          <select id="esp" name="interesse" required>
+            <option value="" disabled selected>Selecione...</option>
+            <option>Clínico Geral</option><option>Pediatria</option><option>Ginecologia</option>
+            <option>Cardiologia</option><option>Exames</option><option>Vacinas</option><option>Outra</option>
+          </select>
+        </div>
+        <label class="consent"><input type="checkbox" required>Concordo em ser contatado pela Clínica da Família e li a Política de Privacidade.</label>
+        <button type="submit" class="btn btn-primary">Quero agendar minha consulta</button>
+        <p class="form-note">🔒 Seus dados estão seguros e não serão compartilhados.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="gap:.6rem">
+          <svg class="logo-mark" viewBox="0 0 120 120" style="width:46px;height:46px" aria-hidden="true">
+            <path d="M60 103C28 80 14 62 14 41 14 27 24 17 37 17c10 0 18 6 23 15 5-9 13-15 23-15 13 0 23 10 23 24 0 21-14 39-46 62z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+            <g fill="#fff">
+              <rect x="38" y="58" width="9" height="3.6" rx="1.8"/><rect x="56" y="52" width="9" height="3.6" rx="1.8"/><rect x="74" y="58" width="9" height="3.6" rx="1.8"/>
+              <circle cx="51" cy="40" r="7"/><rect x="44" y="48" width="14" height="19" rx="6"/><rect x="45.5" y="64" width="4.6" height="15" rx="2.3"/><rect x="51.9" y="64" width="4.6" height="15" rx="2.3"/>
+              <circle cx="69" cy="40" r="7"/><rect x="63" y="48" width="12" height="11" rx="5"/><path d="M59 79 L69 55 L79 79 Z"/><rect x="65" y="77" width="4" height="6" rx="2"/><rect x="70" y="77" width="4" height="6" rx="2"/>
+              <rect x="24" y="58" width="3.6" height="11" rx="1.8" transform="rotate(38 25.8 63.5)"/><circle cx="34" cy="55" r="5.2"/><rect x="29.5" y="61" width="9" height="15" rx="4.5"/><rect x="30.7" y="74" width="3.4" height="9" rx="1.7"/><rect x="35" y="74" width="3.4" height="9" rx="1.7"/>
+              <rect x="92.5" y="58" width="3.6" height="11" rx="1.8" transform="rotate(-38 94.3 63.5)"/><circle cx="86" cy="55" r="5.2"/><rect x="81.5" y="61" width="9" height="15" rx="4.5"/><rect x="82.7" y="74" width="3.4" height="9" rx="1.7"/><rect x="87" y="74" width="3.4" height="9" rx="1.7"/>
+            </g>
+          </svg>
+          <span class="l2">Clínica da Família</span>
+        </div>
+        <p>Cuidando de quem você mais ama há mais de 15 anos em Ouro Preto do Oeste e região.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Especialidades</h4>
+        <a href="#especialidades">Clínico Geral</a>
+        <a href="#especialidades">Pediatria</a>
+        <a href="#especialidades">Ginecologia</a>
+        <a href="#especialidades">Cardiologia</a>
+        <a href="#especialidades">Exames e Vacinas</a>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#agendar">(69) 9 9999-9999</a>
+        <a href="#agendar">Ouro Preto do Oeste — RO</a>
+        <a href="#agendar">Seg a Sex · 7h às 18h</a>
+        <a href="#agendar">Sáb · 7h às 12h</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Clínica da Família. Todos os direitos reservados.</span>
+      <span>Desenvolvido por <a href="https://ismailepereira.github.io/" target="_blank" rel="noopener">ismailepereira</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a href="#agendar" class="zap-float" aria-label="Falar no WhatsApp">
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.515 5.26l-.999 3.648 3.973-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413z"/></svg>
+</a>
+
+<div class="toast" id="toast">✓ Recebemos seus dados! Em breve entraremos em contato.</div>
+
+<script>
+function enviarLead(e){
+  e.preventDefault();
+  // DEMO: aqui o site real envia para src/lead.php (MySQL) e abre o WhatsApp.
+  var nome = document.getElementById('nome').value.split(' ')[0];
+  var t = document.getElementById('toast');
+  t.textContent = '✓ Obrigado, ' + nome + '! Recebemos seu agendamento.';
+  t.classList.add('show');
+  document.getElementById('leadForm').reset();
+  setTimeout(function(){ t.classList.remove('show'); }, 4500);
+  return false;
+}
+// máscara simples de telefone
+document.getElementById('tel').addEventListener('input',function(e){
+  var v=e.target.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>10)v=v.replace(/(\d{2})(\d{1})(\d{4})(\d{4})/,'($1) $2 $3-$4');
+  else if(v.length>6)v=v.replace(/(\d{2})(\d{4,5})(\d{0,4})/,'($1) $2-$3');
+  else if(v.length>2)v=v.replace(/(\d{2})(\d{0,5})/,'($1) $2');
+  else if(v.length>0)v=v.replace(/(\d{0,2})/,'($1');
+  e.target.value=v;
+});
+</script>
+</body>
+</html>
